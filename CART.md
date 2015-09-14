@@ -21,6 +21,14 @@ let parseDataTableFromFile (filePath : string) : DataTable =
     // Body of parseDataTableFromFile
 ```
 
+There are several kinds of decision tree algorithms:
+
+(a) ID3 (Iterative Dichotomiser 3)
+(b) C4.5
+(c) CART
+
+Having built a data table, we need two additional parameters before we can construct a decision tree.  The signature of `CART.buildC45`
+
 ## Usage
 
 ## Issues
