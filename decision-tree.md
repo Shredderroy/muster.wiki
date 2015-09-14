@@ -58,7 +58,8 @@ In the sample code below, we construct a C4.5 decision tree from the sample data
 
 ```fsharp
 let tbl =
-    DecisionTree.parseDataTableFromFile @"..\..\..\Muster\SampleData\CART\SampleC45Data.txt"
+    DecisionTree.parseDataTableFromFile
+        @"..\..\..\Muster\SampleData\CART\SampleC45Data.txt"
 let impurityFn = DecisionTree.entropy
 let splitStopCriterion = DecisionTree.defSplitStopCriterion
 let c45Tree = DecisionTree.buildC45 tbl impurityFn (Some splitStopCriterion)
