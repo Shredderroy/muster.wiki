@@ -14,10 +14,11 @@ CART, or classification and regression trees, are a machine learning technique t
 
 The `CART` module represents a decision tree as a `DecisionTreeNode`.  A trivial decision tree will have only a `Leaf` node, while a non-trivial one will be rooted at an `Internal` node.
 
-The decision tree itself is constructed from a `DataTable`, which can be parsed from a CSV file.  The first line of the CSV file specifies the structure of the columns below.  The second line contains the column headers, while the subsequent lines contain the data.  The signature of `CART.parseDataTableFromFile` is as follows:
+The decision tree itself is constructed from a `DataTable`, which can be parsed from a CSV file.  The first line of the CSV file specifies the structure of the columns below.  The second line contains the column headers, while the subsequent lines contain the data.  The function `CART.parseDataTableFromFile` accepts the following parameters:
 
 ```fsharp
-let 
+let parseDataTableFromFile (filePath : string) : DataTable =
+    // Body of function
 ```
 
 ## Usage
