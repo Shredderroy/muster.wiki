@@ -10,7 +10,7 @@ This wiki page documents the `DecisionTree` module of `Muster`.
 
 ## Introduction
 
-Decision tree learning is a machine learning technique that uses decision trees as predictive models for mapping observations about items to conclusions about their target value.  For more information, please see the [Wikipedia article on decision tree learning](https://en.wikipedia.org/wiki/Decision_tree_learning).
+Decision tree learning is a machine learning technique that uses decision trees as predictive models for mapping observations about items to conclusions about their target value.  For more information, please see the [Wikipedia article](https://en.wikipedia.org/wiki/Decision_tree_learning).
 
 The `DecisionTree` module represents a decision tree as a `DecisionTree.Node`.  A trivial decision tree will have only a `DecisionTree.Node.Leaf` node, while a non-trivial one will be rooted at an `DecisionTree.Node.Internal` node.
 
