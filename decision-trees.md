@@ -54,7 +54,7 @@ The parameter `inputMap` above is the input specification for which we seek a pr
 
 ## Usage
 
-In the sample code below, we construct a C4.5 decision tree from the sample data file `SampleC45Data.txt` provided in the `Muster/Data` directory.
+In the sample code below, we construct a C4.5 decision tree from the sample data file `SampleC45Data.txt` provided in the `Muster/SampleData` directory.
 
 ```fsharp
 let tbl =
