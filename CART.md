@@ -18,7 +18,7 @@ The decision tree itself is constructed from a `DataTable`, which can be parsed 
 
 ```fsharp
 let parseDataTableFromFile (filePath : string) : DataTable =
-    // Body of function
+    // Body of parseDataTableFromFile
 ```
 
 ## Usage
