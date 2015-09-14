@@ -29,7 +29,7 @@ There are several kinds of decision tree learning algorithms:
 
 among others.  Currently the `Muster` module constructs only C4.5 trees.
 
-Having built a data table, we need two additional parameters before we can construct a C4.5 decision tree.  The signature of `DecisionTree.buildC45` is:
+Having acquired a data table, we need two additional parameters before we can construct a C4.5 decision tree.  The signature of `DecisionTree.buildC45` is:
 
 ```fsharp
 let buildC45
@@ -40,7 +40,17 @@ let buildC45
     // Body of buildC45
 ```
 
-The output of the above function is a `DecisionTree.Node`.
+The output of the above function is a `DecisionTree.Node`.  This node can be passed to `DecisionTree.getPrediction`, which has the following signature:
+
+```fsharp
+let getPrediction
+    (c45Tree : Node)
+    (inputMap : Map<DataType, DataType>)
+    : list<int * DataType> =
+    // Body of getPrediction
+```
+
+The parameter `inputMap` above is the input specification for which we seek a prediction from the given C4.5 tree.
 
 ## Usage
 
