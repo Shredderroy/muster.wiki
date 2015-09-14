@@ -23,9 +23,9 @@ let parseDataTableFromFile (filePath : string) : DataTable =
 
 There are several kinds of decision tree learning algorithms:
 
-(a) ID3 (Iterative Dichotomiser 3)
-(b) C4.5
-(c) CART (Classification and Regression Trees)
+1.  ID3 (Iterative Dichotomiser 3)
+2.  C4.5
+3.  CART (Classification and Regression Trees)
 
 among others.  Currently this `Muster` module constructs only C4.5 trees.
 
