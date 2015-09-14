@@ -27,7 +27,7 @@ There are several kinds of decision tree learning algorithms:
 2.  C4.5
 3.  CART (Classification and Regression Trees)
 
-among others.  Currently this `Muster` module constructs only C4.5 trees.
+among others.  Currently the `Muster` module constructs only C4.5 trees.
 
 Having built a data table, we need two additional parameters before we can construct a C4.5 decision tree.  The signature of `DecisionTree.buildC45` is:
 
