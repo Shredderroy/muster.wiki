@@ -57,7 +57,8 @@ The parameter `inputMap` above is the input specification for which we seek a pr
 In the sample code below, we construct a C4.5 decision tree from the sample data file `SampleC45Data.txt` provided in the `Muster/Data` directory.
 
 ```fsharp
-let tbl = DecisionTree.parseDataTableFromFile @"..\..\..\Muster\SampleData\CART\SampleC45Data.txt"
+let tbl =
+    DecisionTree.parseDataTableFromFile @"..\..\..\Muster\SampleData\CART\SampleC45Data.txt"
 let impurityFn = DecisionTree.entropy
 let splitStopCriterion = DecisionTree.defSplitStopCriterion
 let c45Tree = DecisionTree.buildC45 tbl impurityFn (Some splitStopCriterion)
