@@ -24,34 +24,47 @@ let parseDataTableFromFile (filePath : string) : DataTable =
 Having acquired a data table, we may now build the random forest.  There are two ways to do so.  The first is to use `RandomForest.buildDefault`, which uses `RandomForest.entropy` as the impurity function, `RandomForest.defaultSplitStopCriterion` as the stopping criterion for further splitting, and generates a sample size proportional to the number of trees requested in the forest:
 
 ```fsharp
-let buildDefault (tbl : DataTable) (numOfTrees : int) : list<Node> =
+let buildDefault (tbl : DataTable) (numOfTrees : int) : Forest =
     // Body of buildC45
 ```
 
-The output of the above function is a `DecisionTree.Node`.  This node can be passed to `DecisionTree.getPrediction`, which has the following signature:
+There is another function, called `RandomForest.buildWithParams` which accepts the following parameters:
+
+```fsharp
+let buildWithParams
+    (tbl : DataTable)
+    (numOfTrees : int)
+    (sampleSize : SampleSize)
+    (impurityFn : ImpurityFn)
+    (splitStopCriterionOpt : option<SplitStopCriterion>)
+    : Forest =
+    // Body of buildWithParams
+```
+
+This function allows the user to better control the construction of the forest.
+
+In either case the output is a `Forest`, which is just an alias for `list<RandomForest.Node>`.  This `RandomForest.Forest` can be used to make predictions:
 
 ```fsharp
 let getPrediction
-    (c45Tree : Node)
+    (foerst : Forest)
     (inputMap : Map<DataType, DataType>)
     : list<int * DataType> =
     // Body of getPrediction
 ```
 
-The parameter `inputMap` above is the input specification for which we seek a prediction from the given C4.5 tree.
+The parameter `inputMap` above the same as the one for `DecisionTree.getPrediction`.
 
 ## Usage
 
-In the sample code below, we construct a C4.5 decision tree from the sample data file `SampleC45Data.txt` provided in the `Muster/SampleData/DecisionTree` directory.
+In the sample code below, we construct a random forest from the sample data file `SampleC45Data.txt` provided in the `Muster/SampleData/DecisionTree` directory.
 
 ```fsharp
 let tbl =
-    DecisionTree.parseDataTableFromFile
+    RandomForest.parseDataTableFromFile
         @"..\..\..\Muster\SampleData\CART\SampleC45Data.txt"
-let impurityFn = DecisionTree.entropy
-let splitStopCriterion = DecisionTree.defSplitStopCriterion
-let c45Tree = DecisionTree.buildC45 tbl impurityFn (Some splitStopCriterion)
-printfn "c45Tree = %A" c45Tree
+// Build a default forest with four trees
+let forest = RandomForest.buildDefault tbl 4
 let inputMap =
     seq[
         (
@@ -60,7 +73,7 @@ let inputMap =
     ]
     |> Map.ofSeq
 printfn "inputMap = %A" inputMap
-let prediction = DecisionTree.getPrediction c45Tree inputMap
+let prediction = RandomForest.getPrediction forest inputMap
 printfn "prediction = %A" prediction
 ```
 
