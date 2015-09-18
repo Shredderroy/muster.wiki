@@ -1,4 +1,4 @@
-This wiki page documents the `DecisionTree` module of `Muster`.
+This wiki page documents the `RandomForest` module of `Muster`.
 
 [Introduction](#introduction)
 
@@ -10,26 +10,18 @@ This wiki page documents the `DecisionTree` module of `Muster`.
 
 ## Introduction
 
-Decision tree learning is a machine learning technique that uses decision trees as predictive models for mapping observations about items to conclusions about their target value.  For more information, please see the [Wikipedia article](https://en.wikipedia.org/wiki/Decision_tree_learning).
+Random forests are an ensemble learning method for classification, regression and other tasks.  They operate by constructing a multitude of decision trees from the sampled subsets of the data in a master data set.  For more information, please see the [Wikipedia article](https://en.wikipedia.org/wiki/Random_forest).
 
-The `DecisionTree` module represents a decision tree as a `DecisionTree.Node`.  A trivial decision tree will have only a `DecisionTree.Node.Leaf` node, while a non-trivial one will be rooted at a `DecisionTree.Node.Internal` node.
+The `RandomForest` module leverages most of the constructions of the `DecisionTree` module.  The forest is represented as a list of nodes, each of which is a `DecisionTree.Node`.  For more details, please see the `DecisionTree` module and its [wiki page](https://github.com/Shredderroy/Muster/wiki/decision-trees).
 
-The decision tree itself is constructed from a `DataTable`, which can be parsed from a CSV file.  The first line of the CSV file specifies the structure of the columns below.  The second line contains the column headers, while the subsequent lines contain the data.  The function `DecisionTree.parseDataTableFromFile` accepts the following parameters:
+The master data table from which the random forest is built can be parsed from the same kind of CSV file from which data tables for the `DecisionTree` module are parsed.  The `RandomForest.parseDataTableFromFile` accepts the following parameters:
 
 ```fsharp
 let parseDataTableFromFile (filePath : string) : DataTable =
     // Body of parseDataTableFromFile
 ```
 
-There are several kinds of decision tree learning algorithms:
-
-1.  ID3 (Iterative Dichotomiser 3)
-2.  C4.5
-3.  CART (Classification and Regression Trees)
-
-among others.  **Currently the `Muster` module constructs only C4.5 trees.**
-
-Having acquired a data table, we need two additional parameters before we can construct a C4.5 decision tree.  The signature of `DecisionTree.buildC45` is:
+Having acquired a data table, we may now build the random forest:
 
 ```fsharp
 let buildC45
