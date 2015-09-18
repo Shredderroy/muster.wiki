@@ -21,14 +21,10 @@ let parseDataTableFromFile (filePath : string) : DataTable =
     // Body of parseDataTableFromFile
 ```
 
-Having acquired a data table, we may now build the random forest:
+Having acquired a data table, we may now build the random forest.  There are two ways to do so.  The first is to use `RandomForest.buildDefault`, which uses `RandomForest.entropy` as the impurity function, `RandomForest.defaultSplitStopCriterion` as the stopping criterion for further splitting, and generates a sample size proportional to the number of trees requested in the forest:
 
 ```fsharp
-let buildC45
-    (tbl : DataTable)
-    (impurityFn : ImpurityFn)
-    (splitStopCriterionOpt : option<SplitStopCriterion>)
-    : Node =
+let buildDefault (tbl : DataTable) (numOfTrees : int) : list<Node> =
     // Body of buildC45
 ```
 
