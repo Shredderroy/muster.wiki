@@ -64,7 +64,8 @@ let tbl =
     RandomForest.parseDataTableFromFile
         @"..\..\..\Muster\SampleData\CART\SampleC45Data.txt"
 // Build a default forest with four trees
-let forest = RandomForest.buildDefault tbl 4
+let numOfTrees = 4
+let forest = RandomForest.buildDefault tbl numOfTrees
 let inputMap =
     seq[
         (
