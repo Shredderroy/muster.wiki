@@ -79,4 +79,4 @@ printfn "prediction = %A" prediction
 
 ## Issues
 
-As noted above, `Muster.DecisionTree` currently implements only the C4.5 algorithm.  A goal of the project is to implement a few other decision tree learning algorithms and provide the user with greater choice.
+The `Muster` project will provide a better default construction in subsequent revisions of the library.
