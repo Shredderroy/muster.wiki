@@ -10,7 +10,7 @@ This wiki page documents the `RandomForest` module of `Muster`.
 
 ## Introduction
 
-Random forests are an ensemble learning method for classification, regression and other tasks.  They operate by constructing a multitude of decision trees from the sampled subsets of the data in a master data set.  For more information, please see the [Wikipedia article](https://en.wikipedia.org/wiki/Random_forest).
+Random forests are an ensemble learning method for classification, regression and other tasks.  They operate by constructing a multitude of decision trees from subsets of data sampled from a master data set.  For more information, please see the [Wikipedia article](https://en.wikipedia.org/wiki/Random_forest).
 
 The `RandomForest` module leverages most of the constructions of the `DecisionTree` module.  The forest is represented as a list of nodes, each of which is a `DecisionTree.Node`.  For more details, please see the `DecisionTree` module and its [wiki page](https://github.com/Shredderroy/Muster/wiki/decision-trees).
 
