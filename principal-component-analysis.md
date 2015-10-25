@@ -74,13 +74,13 @@ printfn "rMat = %A" rMat
 // Generate a random vector
 let vec =
     DenseVector.init
-        (numOfCols + 1)
+        (Matrix.columnCount y)
         (fun _ ->
             let s = rnd.NextDouble()
             if rnd.Next() % 2 = 0 then s else -s)
 let rVec =
     PCA.reduceVecDim
-        ((numOfCols + 1) - (Matrix.columnCount t))
+        ((Matrix.columnCount y) - (Matrix.columnCount t))
         newBasisMat
         vec
 printfn "%A" rVec
