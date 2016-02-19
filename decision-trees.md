@@ -65,7 +65,7 @@ let splitStopCriterion = DecisionTree.defSplitStopCriterion
 let c45Tree = DecisionTree.buildC45 tbl impurityFn (Some splitStopCriterion)
 printfn "c45Tree = %A" c45Tree
 let inputMap =
-    seq[
+    seq [
         (
         DecisionTree.DataType.Cat(DecisionTree.CatType.Str "HUMIDITY"),
         DecisionTree.DataType.Cont(DecisionTree.ContType.Flt 65.0))
