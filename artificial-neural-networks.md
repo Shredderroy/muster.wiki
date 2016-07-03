@@ -33,7 +33,7 @@ let init
     (dOutputActivation : (double -> double))
     (learningParam : double)
     : Network =
-    // Initialisation code
+    // Body of init
 ```
 
 The first parameter, `layerConfig`, describes the dimensions of the input, hidden, and output layers of the artificial neural network.  For example, in order to design a network with an input layer with three neurons, three hidden layers with five, 10 and four neurons respectively, and an output layer with two neurons, we would set `layerConfig = [3; 5; 10; 4; 2]`.
